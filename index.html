@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Download Ladder v20 (PC + Android)</title>
+<link rel="icon" href="icon.png" />
+<style>
+  :root { --bg:#051236; --cream:#fffde2; --c60:rgba(255,253,226,.62); --c14:rgba(255,253,226,.14); --glass:rgba(255,255,255,.07); --border:rgba(255,255,255,.14); --accent:#4f7cff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--cream); line-height: 1.5; min-height: 100vh;
+    background: radial-gradient(900px 600px at 10% -10%, rgba(23,64,169,.55), transparent 60%), radial-gradient(700px 500px at 110% 20%, rgba(79,124,255,.22), transparent 60%), var(--bg); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+  .card { background: var(--glass); border: 1px solid var(--border); border-radius: 24px; padding: 26px; backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); box-shadow: 0 20px 60px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1); margin-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .brand img { width: 52px; height: 52px; border-radius: 14px; }
+  .kicker { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--c60); font-weight: 700; }
+  h1 { font-size: 40px; letter-spacing: -.04em; line-height: 1.05; font-weight: 800; }
+  h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
+  p { color: var(--c60); }
+  .dl { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 18px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: var(--cream); color: #1a1712; font-weight: 800; font-size: 18px; text-decoration: none; }
+  .btn:hover { background: #f3efd6; }
+  .meta { font-size: 13px; color: var(--c60); }
+  code, .hash { font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+  .hash { display: block; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--cream); }
+  ol { padding-left: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 14px 0 14px 54px; border-bottom: 1px solid var(--c14); }
+  ol li:last-child { border-bottom: 0; }
+  ol li::before { content: counter(s); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(79,124,255,.2); border: 1px solid rgba(79,124,255,.45); font-weight: 800; }
+  ol li b { color: var(--cream); }
+  .warn { border-color: rgba(224,161,74,.45); background: rgba(224,161,74,.08); }
+  .smart { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .smart div { border-radius: 14px; padding: 14px; background: #0f4fa8; color: #fff; font-size: 14px; border: 1px solid rgba(255,255,255,.2); }
+  .smart u { font-weight: 700; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--cream); background: rgba(255,255,255,.06); }
+  footer { text-align: center; font-size: 12px; color: var(--c60); margin-top: 26px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .two .card { margin-bottom: 0; display: flex; flex-direction: column; }
+  .two .card .dl { margin-top: auto; padding-top: 14px; }
+  .two .btn { font-size: 16px; padding: 0 22px; }
+  .tag { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c60); margin-bottom: 6px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { h1 { font-size: 30px; } .smart { grid-template-columns: 1fr; } .btn { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="brand"><img src="icon.png" alt="" /><div><div class="kicker">Ladder · control desk</div><h1>Ladder v20 for PC and phone</h1></div></div>
+    <p>Install Ladder on the Windows PC first (it runs MT5 and LadderEA), then put the Ladder app on your Android phone and pair it with the QR code. Both talk only over your own WiFi. <span class="pill">Demo accounts only</span></p>
+  </div>
+  <div class="two" style="margin-bottom:18px">
+    <div class="card">
+      <div class="tag">1 · Windows PC</div>
+      <h2>LadderSetup.exe</h2>
+      <p>App + helper + LadderEA v1.15 for MetaTrader 5. Windows 10/11, 64-bit, no admin needed.</p>
+      <p class="meta" style="margin-top:12px">SHA-256</p><span class="hash" id="shaExe">e32acd4a01a37298fb0eb2dff58d16963bbad6d278d7f5ca2ce049558a0eca05</span>
+      <p class="meta" style="margin-top:6px">Check: <code>Get-FileHash .\LadderSetup.exe</code> in PowerShell.</p>
+      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/v20.0.0/LadderSetup.exe">⬇ PC installer</a><div class="meta">Version 20 · 144 MB</div></div>
+    </div>
+    <div class="card">
+      <div class="tag">2 · Android phone</div>
+      <h2>Ladder-v20.apk</h2>
+      <p>The phone app: scans the PC's QR, remembers the PC safely and reconnects by itself. Android 8 or newer.</p>
+      <p class="meta" style="margin-top:12px">SHA-256</p><span class="hash" id="shaApk">2f0112153f8b4639ab686ef8458f6f8e9b73dc61720e253fd9577fa8c1a2b06c</span>
+      <p class="meta" style="margin-top:6px">App signing certificate SHA-256: <code>cabe0bbc89ea53d178c62503e5afdc507345d54dabab8926ad0d330cfd877f77</code></p>
+      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/v20.0.0/Ladder-v20.apk">⬇ Android app</a><div class="meta">Version 20 · 281 KB</div></div>
+    </div>
+  </div>
+  <p class="meta" style="text-align:center;margin:-4px 0 18px">Built 02 Dec 2026, 10:45 PKT</p>
+
+  <div class="card">
+    <h2>PC: install in 6 steps</h2>
+    <ol>
+      <li><b>Install Exness MetaTrader 5 first</b> if it isn't on the PC. Open it once, log in to the demo account, then close it.</li>
+      <li><b>Download LadderSetup.exe</b> with the button above, then double-click it (it's in your <b>Downloads</b> folder).</li>
+      <li><b>Windows may show a blue box, "Windows protected your PC".</b> This is normal for a new app that isn't signed yet. Click <b>More info</b>, then click <b>Run anyway</b>.
+        <div class="smart"><div>Windows protected your PC<br/><br/><u>More info</u> ← click this first</div><div>App: LadderSetup.exe<br/><br/>[ <u>Run anyway</u> ] ← then this</div></div></li>
+      <li>Click <b>Install</b>, then <b>Finish</b>. Ladder opens and asks how you want to use it: <b>PC only</b>, <b>Mobile only</b> or <b>PC + Mobile</b>. Tick <b>Remember my choice</b> if you don't want to be asked again (change it later in Settings › Start mode).</li>
+      <li>In Ladder, open <b>Accounts</b>, add the MT5 login, password and server, then press <b>Start</b>. Ladder opens MT5 and loads LadderEA. The password goes into Windows Credential Manager, never into a file.</li>
+      <li>Later updates come <b>inside the app</b> (Settings › Updates › Update now). You don't need to download this file again.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Phone: install the Android app</h2>
+    <ol>
+      <li>On the phone, open this page and tap <b>⬇ Android app</b>. Chrome may say the file can be harmful. Tap <b>Download anyway</b>.</li>
+      <li>Open the downloaded <b>Ladder-v20.apk</b> (from the notification or the <b>Files › Downloads</b> app).</li>
+      <li>Android says <b>"For your security, your phone is not allowed to install unknown apps from this source"</b>. Tap <b>Settings</b>, turn on <b>Allow from this source</b> (this is the "Install unknown apps" setting for Chrome or Files), then go back.</li>
+      <li>Tap <b>Install</b>. If Google Play Protect warns about an unknown app, tap <b>More details</b> › <b>Install anyway</b>. (It warns because Ladder is not from the Play Store.)</li>
+      <li>You can turn <b>Allow from this source</b> off again afterwards: Settings › Apps › Special app access › Install unknown apps.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Pair the phone with the PC (same WiFi)</h2>
+    <ol>
+      <li>On the PC, start Ladder in <b>Mobile only</b> or <b>PC + Mobile</b> (or Settings › Phone on WiFi › Allow phone on WiFi).</li>
+      <li>Windows asks once to let Ladder use <b>private networks</b>. Click <b>Yes</b>. It's only for your home WiFi, never public WiFi.</li>
+      <li>A <b>QR code</b> appears on the PC. On the phone open <b>Ladder</b>, tap <b>Scan the QR</b>, allow the camera and point it at the code.</li>
+      <li>The phone checks <b>PC reachable · Ladder helper · Paired · MT5 connected · LadderEA attached</b>, then opens the trade desk with <b>Trade</b>, <b>Live</b>, <b>News</b> and <b>Account</b> tabs. Next time it reconnects by itself.</li>
+      <li>Lost the phone? On the PC press <b>Revoke phones</b> (or <b>New pairing code</b>). Old phones stop working at once. On the phone, <b>Forget this PC</b> removes the saved address and code.</li>
+    </ol>
+  </div>
+
+  <div class="card warn">
+    <h2>Good to know</h2>
+    <p>Ladder only controls a demo MT5 account on this PC. It never asks for your password by email or chat. Closing or updating Ladder doesn't close MetaTrader 5 or any positions.</p>
+  </div>
+  <footer>Ladder v20 · PC + Android · download page · not financial advice</footer>
+</div>
+</body>
+</html>
