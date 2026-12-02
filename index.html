@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Download Ladder v20 (PC + Android)</title>
+<title>Download Ladder (PC + Android)</title>
 <link rel="icon" href="icon.png" />
 <style>
   :root { --bg:#051236; --cream:#fffde2; --c60:rgba(255,253,226,.62); --c14:rgba(255,253,226,.14); --glass:rgba(255,255,255,.07); --border:rgba(255,255,255,.14); --accent:#4f7cff; }
@@ -47,25 +47,25 @@
 <body>
 <div class="wrap">
   <div class="card">
-    <div class="brand"><img src="icon.png" alt="" /><div><div class="kicker">Ladder · control desk</div><h1>Ladder v20 for PC and phone</h1></div></div>
+    <div class="brand"><img src="icon.png" alt="" /><div><div class="kicker">Ladder · control desk</div><h1>Ladder for PC and phone</h1></div></div>
     <p>Install Ladder on the Windows PC first (it runs MT5 and LadderEA), then put the Ladder app on your Android phone and pair it with the QR code. Both talk only over your own WiFi. <span class="pill">Demo accounts only</span></p>
   </div>
   <div class="two" style="margin-bottom:18px">
     <div class="card">
       <div class="tag">1 · Windows PC</div>
-      <h2>LadderSetup.exe</h2>
-      <p>App + helper + LadderEA v1.15 for MetaTrader 5. Windows 10/11, 64-bit, no admin needed.</p>
+      <h2 id="exeName">LadderSetup.exe</h2>
+      <p>App + helper + LadderEA for MetaTrader 5. Windows 10/11, 64-bit, no admin needed.</p>
       <p class="meta" style="margin-top:12px">SHA-256</p><span class="hash" id="shaExe">e32acd4a01a37298fb0eb2dff58d16963bbad6d278d7f5ca2ce049558a0eca05</span>
       <p class="meta" style="margin-top:6px">Check: <code>Get-FileHash .\LadderSetup.exe</code> in PowerShell.</p>
-      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/v20.0.0/LadderSetup.exe">⬇ PC installer</a><div class="meta">Version 20 · 144 MB</div></div>
+      <div class="dl"><a class="btn" id="exeBtn" href="https://github.com/ahsxn3d/ladder-releases/releases/latest/download/LadderSetup.exe">⬇ PC installer</a><div class="meta" id="exeMeta">Latest PC installer</div></div>
     </div>
     <div class="card">
       <div class="tag">2 · Android phone</div>
-      <h2>Ladder-v20.apk</h2>
+      <h2 id="apkName">Ladder-v20.2.apk</h2>
       <p>The phone app: scans the PC's QR, remembers the PC safely and reconnects by itself. Android 8 or newer.</p>
       <p class="meta" style="margin-top:12px">SHA-256</p><span class="hash" id="shaApk">2f0112153f8b4639ab686ef8458f6f8e9b73dc61720e253fd9577fa8c1a2b06c</span>
       <p class="meta" style="margin-top:6px">App signing certificate SHA-256: <code>cabe0bbc89ea53d178c62503e5afdc507345d54dabab8926ad0d330cfd877f77</code></p>
-      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/v20.0.0/Ladder-v20.apk">⬇ Android app</a><div class="meta">Version 20 · 281 KB</div></div>
+      <div class="dl"><a class="btn" id="apkBtn" href="https://github.com/ahsxn3d/ladder-releases/releases/latest/download/Ladder-v20.2.apk">⬇ Android app</a><div class="meta" id="apkMeta">Latest Android app</div></div>
     </div>
   </div>
   <p class="meta" style="text-align:center;margin:-4px 0 18px">Built 02 Dec 2026, 10:45 PKT</p>
@@ -87,7 +87,7 @@
     <h2>Phone: install the Android app</h2>
     <ol>
       <li>On the phone, open this page and tap <b>⬇ Android app</b>. Chrome may say the file can be harmful. Tap <b>Download anyway</b>.</li>
-      <li>Open the downloaded <b>Ladder-v20.apk</b> (from the notification or the <b>Files › Downloads</b> app).</li>
+      <li>Open the downloaded <b id="apkFileHint">Ladder APK</b> (from the notification or the <b>Files › Downloads</b> app).</li>
       <li>Android says <b>"For your security, your phone is not allowed to install unknown apps from this source"</b>. Tap <b>Settings</b>, turn on <b>Allow from this source</b> (this is the "Install unknown apps" setting for Chrome or Files), then go back.</li>
       <li>Tap <b>Install</b>. If Google Play Protect warns about an unknown app, tap <b>More details</b> › <b>Install anyway</b>. (It warns because Ladder is not from the Play Store.)</li>
       <li>You can turn <b>Allow from this source</b> off again afterwards: Settings › Apps › Special app access › Install unknown apps.</li>
@@ -109,7 +109,44 @@
     <h2>Good to know</h2>
     <p>Ladder only controls a demo MT5 account on this PC. It never asks for your password by email or chat. Closing or updating Ladder doesn't close MetaTrader 5 or any positions.</p>
   </div>
-  <footer>Ladder v20 · PC + Android · download page · not financial advice</footer>
+  <footer>Ladder · PC + Android · versions from the latest signed manifests · not financial advice</footer>
 </div>
+
+<script>
+(function () {
+  var LATEST = "https://github.com/ahsxn3d/ladder-releases/releases/latest/download/";
+  function size(n) { n = Number(n)||0; return n >= 1048576 ? (n/1048576).toFixed(1)+" MB" : Math.round(n/1024)+" KB"; }
+  function apply(kind, m) {
+    if (!m || !m.url) return;
+    var name = (m.url.split("/").pop() || "");
+    var a = document.getElementById(kind === "apk" ? "apkBtn" : "exeBtn");
+    var meta = document.getElementById(kind === "apk" ? "apkMeta" : "exeMeta");
+    var sha = document.getElementById(kind === "apk" ? "shaApk" : "shaExe");
+    var h2 = document.getElementById(kind === "apk" ? "apkName" : "exeName");
+    var hint = document.getElementById(kind === "apk" ? "apkFileHint" : "exeFileHint");
+    if (a) { a.href = m.url; }
+    if (h2) h2.textContent = name;
+    if (sha && m.sha256) sha.textContent = m.sha256;
+    if (meta) meta.textContent = "Version " + (m.version || "") + (m.size ? " · " + size(m.size) : "");
+    if (hint && name) hint.textContent = name;
+  }
+  function load(file, kind) {
+    return fetch(LATEST + file, { cache: "no-store" }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (m) { apply(kind, m); });
+  }
+  function fromApi() {
+    return fetch("https://api.github.com/repos/ahsxn3d/ladder-releases/releases/latest").then(function (r) { return r.json(); }).then(function (rel) {
+      (rel.assets || []).forEach(function (a) {
+        if (a.name === "manifest.json" || a.name === "android-manifest.json") {
+          fetch(a.browser_download_url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (m) {
+            apply(m.kind === "apk" ? "apk" : "exe", Object.assign({ url: m.url }, m));
+          });
+        }
+      });
+    });
+  }
+  Promise.all([load("manifest.json", "exe"), load("android-manifest.json", "apk")]).catch(function () { fromApi(); });
+})();
+</script>
+
 </body>
 </html>
