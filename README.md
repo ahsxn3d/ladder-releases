@@ -20,12 +20,12 @@ Source code is private.
 ## Ladder Lite
 
 - **Download page:** https://ahsxn3d.github.io/ladder-releases/lite/
-- **Release:** https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.1
+- **Release:** https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.2
 
 | File | For |
 |---|---|
-| `LadderLite-PC-1.0.1.zip` | Windows PC pack (extract, compile the EA, run Start-LadderLite.bat) |
-| `LadderLite-1.0.0.apk` | Android 8+ phone app |
+| `LadderLite-PC-1.0.2.zip` | Windows PC pack (extract, compile the EA, run Start-LadderLite.bat) |
+| `LadderLite-1.0.2.apk` | Android 8+ phone app |
 | `SHA256SUMS.txt` | checksums |
 
-Ladder Lite **needs a license** and **only runs on licensed demo accounts**.
+Ladder Lite **needs a license** and **only runs on licensed demo accounts**. The license is for 1 PC. Only one phone can be paired at a time.

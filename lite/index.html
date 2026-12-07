@@ -45,34 +45,34 @@
 <body>
 <div class="wrap">
   <div class="card">
-    <div class="brand"><img src="../icon.png" alt="" /><div><div class="kicker">Ladder Lite · v1.0.1</div><h1>Ladder Lite for PC and phone</h1></div></div>
+    <div class="brand"><img src="../icon.png" alt="" /><div><div class="kicker">Ladder Lite · v1.0.2</div><h1>Ladder Lite for PC and phone</h1></div></div>
     <p>A fixed 10-level XAUUSD ladder on both sides, with Place, Delete Pending, Close All and Flatten. One page on the PC and the phone. <span class="pill">License required</span> <span class="pill">Licensed demo accounts only</span></p>
     <p style="margin-top:12px"><a class="inline" href="../">← Full Ladder download page</a></p>
   </div>
 
   <div class="card warn">
     <h2>This build needs a license</h2>
-    <p>Ladder Lite will not place or close trades until a license issued for <b>this PC</b> is pasted into the app. It then only runs on the <b>licensed demo</b> MT5 account numbers in that license. It will refuse a live (real-money) account. This is not financial advice.</p>
+    <p>Ladder Lite will not place or close trades until a license issued for <b>this PC</b> is pasted into the app. It then only runs on the <b>licensed demo</b> MT5 account numbers in that license. The license is for <b>1 PC</b>. Only one phone can be paired at a time; a new QR unpairs the previous phone immediately. It will refuse a live (real-money) account. This is not financial advice.</p>
   </div>
 
   <div class="two" style="margin-bottom:18px">
     <div class="card">
       <div class="tag">1 · Windows PC</div>
-      <h2>LadderLite-PC-1.0.1.zip</h2>
+      <h2>LadderLite-PC-1.0.2.zip</h2>
       <p>Portable PC pack: the helper, the Trade page, and LadderLiteEA. Extract it, then compile the EA. About 27 MB.</p>
       <p class="meta" style="margin-top:12px">SHA-256</p>
-      <span class="hash">9b409da08201dc6d0d7c35e0f560a9c8cbcf8e6da25354e8f13381a12b2573ad</span>
-      <p class="meta" style="margin-top:6px">Check: <code>Get-FileHash .\LadderLite-PC-1.0.1.zip</code> in PowerShell.</p>
-      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.1/LadderLite-PC-1.0.1.zip">⬇ PC zip</a><div class="meta">Version 1.0.1 · 26.8 MB</div></div>
+      <span class="hash">11d3fcc0ef950500fd4d28086227f496ea6232685e01202841462a9c3c4d8020</span>
+      <p class="meta" style="margin-top:6px">Check: <code>Get-FileHash .\LadderLite-PC-1.0.2.zip</code> in PowerShell.</p>
+      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-PC-1.0.2.zip">⬇ PC zip</a><div class="meta">Version 1.0.2 · 26.5 MB</div></div>
     </div>
     <div class="card">
       <div class="tag">2 · Android phone</div>
-      <h2>LadderLite-1.0.0.apk</h2>
+      <h2>LadderLite-1.0.2.apk</h2>
       <p>The Ladder Lite phone app (package <code>com.ladder.lite</code>). Pairs with the PC over Wi-Fi or Tailscale. Android 8 or newer.</p>
       <p class="meta" style="margin-top:12px">SHA-256</p>
-      <span class="hash">8f8139b812432acf775ad49b58bddb1cadc9b3f3d218ab57e7319d9fee63e424</span>
-      <p class="meta" style="margin-top:6px">Check the file against <a class="inline" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.1/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
-      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.1/LadderLite-1.0.0.apk">⬇ Android app</a><div class="meta">Version 1.0.0-lite · 274 KB</div></div>
+      <span class="hash">7baf8a401a6949af3936abbda12ceef00d027d6ea026cb875e22b45ded63cc7e</span>
+      <p class="meta" style="margin-top:6px">Check the file against <a class="inline" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-1.0.2.apk">⬇ Android app</a><div class="meta">Version 1.0.2-lite · 275 KB</div></div>
     </div>
   </div>
 
@@ -85,12 +85,12 @@
       <li>Send the <b>PC ID</b> shown in the License box to the person who issues your license, then paste the <code>license.json</code> they send you into that box and save it. Without a valid license, trade buttons stay locked.</li>
       <li>Press <b>Auto setup</b>. If MetaTrader 5 is already open, close it first, or drag LadderLiteEA onto the XAUUSDm chart yourself.</li>
       <li>Run <b>Allow-Phone-Firewall.bat</b> once as administrator (it only allows your home Wi-Fi and Tailscale, on port 8766).</li>
-      <li>Install the <b>Android APK</b> on the phone (allow install from this source), open Ladder Lite, and scan the QR on the PC page.</li>
+      <li>Install the <b>Android APK</b> on the phone (allow install from this source), open Ladder Lite, and scan the QR on the PC page. Only one phone at a time: a new QR unpairs the previous phone, which will see “This phone was unpaired.”</li>
       <li><b>Optional, for mobile data:</b> install free <b>Tailscale</b> on the PC and the phone with the same account, then scan the “Mobile data (Tailscale)” QR. If the PC is off, use the Exness or MT5 app on the phone to manage the same account.</li>
     </ol>
   </div>
 
-  <footer>Ladder Lite v1.0.1 · licensed demo accounts only · not financial advice<br/><a class="inline" href="../">Full Ladder</a> · <a class="inline" href="https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.1">GitHub release</a></footer>
+  <footer>Ladder Lite v1.0.2 · licensed demo accounts only · not financial advice<br/><a class="inline" href="../">Full Ladder</a> · <a class="inline" href="https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.2">GitHub release</a></footer>
 </div>
 </body>
 </html>
