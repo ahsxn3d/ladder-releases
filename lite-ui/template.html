@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Download Ladder Lite {{VERSION_LABEL}}</title>
+<link rel="icon" href="../icon.png" />
+<style>
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+  --fs-2xs: 10.5px; --fs-xs: 11.5px; --fs-sm: 13px; --fs-md: 14.5px; --fs-lg: 17px; --fs-xl: 22px;
+  --fw-regular: 450; --fw-medium: 550; --fw-bold: 650;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-pill: 999px;
+  --bg: #090b10;
+  --surface: #11141b;
+  --surface-2: #171b24;
+  --surface-3: #1f2430;
+  --border: rgba(255,255,255,.07);
+  --border-strong: rgba(255,255,255,.14);
+  --text: #eef1f6;
+  --text-2: #b0b8c8;
+  --muted: #8791a6;
+  --accent: #6c8fff; --accent-ink: #0a1020; --accent-soft: rgba(108,143,255,.14);
+  --warn: #f0b90b; --warn-soft: rgba(240,185,11,.14);
+  --control-h: 44px;
+  --ease: .16s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(900px 420px at 50% -20%, rgba(108,143,255,.10), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-sm)/1.4 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+.page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 20px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* header */
+.topbar { display: flex; align-items: center; gap: 12px; min-height: 32px; flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-bold); font-size: var(--fs-md); letter-spacing: -.01em; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 9px;
+  background: linear-gradient(145deg, #7b9bff, #4b6ee6);
+  display: grid; place-items: center; color: #0a1020; flex: none;
+}
+.brand-mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.brand small { color: var(--muted); font-weight: var(--fw-medium); font-size: var(--fs-xs); margin-left: 2px; }
+.pill {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+  border-radius: var(--r-pill); border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text-2);
+  font-size: var(--fs-2xs); font-weight: var(--fw-bold);
+}
+.pill--accent { background: var(--accent-soft); border-color: rgba(108,143,255,.35); color: #c5d4ff; }
+.grow { flex: 1; }
+.top-links { display: flex; align-items: center; gap: 8px; }
+.link {
+  color: var(--text-2); text-decoration: none; font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid transparent;
+}
+.link:hover { color: var(--text); background: var(--surface-2); }
+
+/* hero */
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex: none; }
+.hero h1 { font-size: 28px; font-weight: var(--fw-bold); letter-spacing: -.03em; line-height: 1.15; }
+.lede { color: var(--text-2); margin-top: 4px; max-width: 46ch; }
+.notice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 8px 12px; border-radius: var(--r-md);
+  background: var(--warn-soft); border: 1px solid rgba(240,185,11,.28);
+  color: var(--text-2); font-size: var(--fs-xs); max-width: 420px;
+}
+.notice strong { color: var(--text); font-weight: var(--fw-bold); }
+
+/* downloads */
+.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none; }
+.dl-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.dl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tag { font-size: var(--fs-2xs); font-weight: var(--fw-bold); color: var(--muted); }
+.size { font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.file {
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text);
+  letter-spacing: 0; overflow-wrap: break-word;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--control-h); padding: 0 16px; width: 100%;
+  border-radius: var(--r-md); border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: var(--fw-bold); font-size: var(--fs-sm); text-decoration: none;
+  user-select: none; transform: none; box-shadow: none;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+.btn:hover { background: #86a2ff; border-color: #86a2ff; }
+.btn--ghost {
+  background: var(--surface-2); color: var(--text); border-color: var(--border-strong);
+}
+.btn--ghost:hover { background: var(--surface-3); border-color: var(--border-strong); }
+
+/* install */
+.install {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px; flex: none; min-height: 0;
+}
+.install-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.install-title { font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 3px; gap: 3px; width: 180px;
+}
+.seg button {
+  border: 0; background: transparent; color: var(--muted); height: 32px;
+  border-radius: 9px; font-weight: var(--fw-bold); font-size: var(--fs-xs);
+  cursor: pointer; transform: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.seg button:hover { color: var(--text); background: transparent; }
+.seg button[aria-selected="true"] {
+  background: var(--surface-3); color: var(--text); box-shadow: 0 0 0 1px var(--border-strong) inset;
+}
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.step {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 10px 12px 12px; min-width: 0;
+}
+.step-n {
+  width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center;
+  background: var(--accent-soft); color: #c5d4ff;
+  font-size: var(--fs-2xs); font-weight: var(--fw-bold); margin-bottom: 6px;
+}
+.step b { display: block; font-size: var(--fs-sm); font-weight: var(--fw-bold); margin-bottom: 4px; }
+.step p { color: var(--text-2); font-size: var(--fs-xs); line-height: 1.35; }
+.step code, .sums code, .hash, .file {
+  font-family: var(--font-mono); font-size: inherit; color: var(--text); letter-spacing: 0;
+}
+.step code { white-space: nowrap; }
+
+/* checksums */
+.sums {
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+  flex: none; margin-top: auto;
+}
+.sums > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-2);
+  user-select: none;
+}
+.sums > summary::-webkit-details-marker { display: none; }
+.sums > summary:hover { color: var(--text); }
+.chev {
+  width: 16px; height: 16px; display: grid; place-items: center; color: var(--muted);
+}
+.chev svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--ease); }
+.sums[open] > summary { color: var(--text); }
+.sums[open] .chev svg { transform: rotate(90deg); }
+.sums-body {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px;
+  padding: 0 12px 12px; border-top: 1px solid var(--border);
+}
+.sums-item { min-width: 0; padding-top: 10px; }
+.sums-item .tag { margin-bottom: 4px; }
+.hash {
+  display: block; font-size: 11px; line-height: 1.4; overflow-wrap: break-word; word-break: break-all;
+  color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 6px 8px;
+}
+.check { margin-top: 6px; color: var(--muted); font-size: var(--fs-2xs); }
+.check a { color: var(--text-2); font-weight: var(--fw-bold); text-decoration: none; }
+.check a:hover { color: var(--text); }
+
+/* footer */
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  color: var(--muted); font-size: var(--fs-2xs); flex: none; padding-top: 2px;
+}
+.foot a { color: var(--text-2); text-decoration: none; font-weight: var(--fw-medium); }
+.foot a:hover { color: var(--text); }
+
+@media (max-width: 800px) {
+  :root { --control-h: 40px; }
+  .page { padding: 10px 14px 6px; gap: 8px; }
+  .topbar { min-height: 28px; }
+  .hero { flex-direction: column; align-items: stretch; gap: 6px; }
+  .hero h1 { font-size: 20px; }
+  .lede { max-width: none; font-size: var(--fs-xs); }
+  .notice { max-width: none; padding: 6px 10px; line-height: 1.35; }
+  .downloads { grid-template-columns: 1fr; gap: 6px; }
+  .dl-card {
+    flex-direction: row; align-items: center; gap: 10px;
+    padding: 7px 7px 7px 11px;
+  }
+  .dl-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+  .dl-top { gap: 6px; }
+  .dl-card .btn { width: auto; min-width: 112px; height: 38px; padding: 0 10px; flex: none; font-size: var(--fs-xs); }
+  .install { padding: 8px 8px 8px; gap: 8px; }
+  .install-head { gap: 8px; }
+  .seg { width: 140px; }
+  .seg button { height: 28px; }
+  .steps { grid-template-columns: 1fr; gap: 4px; }
+  .step { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: start; padding: 6px 8px; }
+  .step-n { width: 18px; height: 18px; margin-bottom: 0; grid-row: 1 / span 2; border-radius: 6px; }
+  .step b { grid-column: 2; margin-bottom: 0; font-size: var(--fs-xs); }
+  .step p { grid-column: 2; font-size: var(--fs-2xs); line-height: 1.3; }
+  .step code { white-space: normal; overflow-wrap: anywhere; }
+  .notice { padding: 5px 9px; }
+  .sums > summary { height: 30px; padding: 0 10px; }
+  .sums-body { grid-template-columns: 1fr; gap: 0; padding: 0 10px 4px; }
+  .sums-item { padding-top: 4px; }
+  .sums-item .tag { margin-bottom: 2px; }
+  .hash { font-size: 10px; padding: 3px 6px; line-height: 1.3; }
+  .check { margin-top: 2px; }
+  .foot { justify-content: center; text-align: center; gap: 0; flex-direction: column; line-height: 1.3; }
+}
+</style>
+</head>
+<body>
+<!--
+  RELEASE VALUES: apply.py fills every double-brace token from an upstream lite/index.html.
+  Keep these ids stable: release-meta, lite-version, pc-zip-btn, pc-zip-name, pc-zip-sha,
+  pc-zip-meta, apk-btn, apk-name, apk-sha, apk-meta, sha-sums, release-link, pc-hash-cmd.
+-->
+<script type="application/json" id="release-meta">
+{
+  "version": "{{VERSION}}",
+  "version_label": "{{VERSION_LABEL}}",
+  "release_tag": "{{RELEASE_TAG}}",
+  "release_url": "{{RELEASE_URL}}",
+  "pc_zip_url": "{{PC_ZIP_URL}}",
+  "pc_zip_name": "{{PC_ZIP_NAME}}",
+  "pc_zip_sha": "{{PC_ZIP_SHA}}",
+  "pc_zip_meta": "{{PC_ZIP_META}}",
+  "pc_zip_size": "{{PC_ZIP_SIZE}}",
+  "apk_url": "{{APK_URL}}",
+  "apk_name": "{{APK_NAME}}",
+  "apk_sha": "{{APK_SHA}}",
+  "apk_meta": "{{APK_META}}",
+  "apk_size": "{{APK_SIZE}}",
+  "sha256sums_url": "{{SHA256SUMS_URL}}"
+}
+</script>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M8 12h8M10.5 17h3"/></svg></span>
+      <span>Ladder <small>Lite</small></span>
+    </div>
+    <span class="pill pill--accent" id="lite-version">{{VERSION_LABEL}}</span>
+    <span class="grow"></span>
+    <nav class="top-links">
+      <a class="link" href="../">Full Ladder</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Download Ladder Lite</h1>
+      <p class="lede">A fixed 10-level XAUUSD ladder for PC and phone.</p>
+    </div>
+    <p class="notice"><strong>License required.</strong> Licensed demo accounts only. Refuses a live account. Not financial advice.</p>
+  </div>
+
+  <section class="downloads" aria-label="Downloads">
+    <article class="dl-card">
+      <div class="dl-copy">
+        <div class="dl-top"><span class="tag">Windows PC</span><span class="size" id="pc-zip-size">{{PC_ZIP_SIZE}}</span></div>
+        <div class="file" id="pc-zip-name">{{PC_ZIP_NAME}}</div>
+      </div>
+      <a class="btn" id="pc-zip-btn" href="{{PC_ZIP_URL}}">Download PC zip</a>
+    </article>
+    <article class="dl-card">
+      <div class="dl-copy">
+        <div class="dl-top"><span class="tag">Android phone</span><span class="size" id="apk-size">{{APK_SIZE}}</span></div>
+        <div class="file" id="apk-name">{{APK_NAME}}</div>
+      </div>
+      <a class="btn" id="apk-btn" href="{{APK_URL}}">Download APK</a>
+    </article>
+  </section>
+
+  <section class="install" aria-label="Install steps">
+    <div class="install-head">
+      <h2 class="install-title">Install</h2>
+      <div class="seg" role="tablist" aria-label="Install for">
+        <button type="button" role="tab" id="tab-pc" aria-selected="true" aria-controls="panel-pc" data-tab="pc">PC</button>
+        <button type="button" role="tab" id="tab-phone" aria-selected="false" aria-controls="panel-phone" data-tab="phone">Phone</button>
+      </div>
+    </div>
+
+    <div id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" class="steps">
+      <div class="step"><span class="step-n">1</span><b>Extract and compile</b><p>Extract the zip, open <code>LadderLiteEA.mq5</code> in MetaEditor, press F7, and keep the <code>.ex5</code> in that folder.</p></div>
+      <div class="step"><span class="step-n">2</span><b>Start the app</b><p>Double-click <code>Start-LadderLite.bat</code> to open the page in your browser.</p></div>
+      <div class="step"><span class="step-n">3</span><b>Paste your license</b><p>Send the PC ID, paste <code>license.json</code> into the License box, and save.</p></div>
+      <div class="step"><span class="step-n">4</span><b>Auto setup</b><p>Press Auto setup (close MT5 first, or drag the EA onto XAUUSDm). Run <code>Allow-Phone-Firewall.bat</code> once as admin.</p></div>
+    </div>
+
+    <div id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" class="steps hidden">
+      <div class="step"><span class="step-n">1</span><b>Install the APK</b><p>Install the app and allow this source when the phone asks. Android 8 or newer.</p></div>
+      <div class="step"><span class="step-n">2</span><b>Open Ladder Lite</b><p>Open the app on the phone. It pairs with the PC over Wi-Fi or Tailscale.</p></div>
+      <div class="step"><span class="step-n">3</span><b>Scan the QR</b><p>Point the phone at the QR on the PC page to pair.</p></div>
+      <div class="step"><span class="step-n">4</span><b>Mobile data (optional)</b><p>Install Tailscale on both devices with the same account, then scan the mobile-data QR. If the PC is off, use the Exness or MT5 app.</p></div>
+    </div>
+  </section>
+
+  <details class="sums" id="checksums">
+    <summary><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></span> SHA-256 checksums</summary>
+    <div class="sums-body">
+      <div class="sums-item">
+        <div class="tag">PC zip</div>
+        <span class="hash" id="pc-zip-sha">{{PC_ZIP_SHA}}</span>
+        <p class="check">PowerShell: <code id="pc-hash-cmd">Get-FileHash .\{{PC_ZIP_NAME}}</code></p>
+      </div>
+      <div class="sums-item">
+        <div class="tag">Android APK</div>
+        <span class="hash" id="apk-sha">{{APK_SHA}}</span>
+        <p class="check">Compare with <a id="sha-sums" href="{{SHA256SUMS_URL}}">SHA256SUMS.txt</a></p>
+      </div>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <span>Licensed demo accounts only · not financial advice</span>
+    <a id="release-link" href="{{RELEASE_URL}}">GitHub release {{VERSION_LABEL}}</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('[role="tab"]');
+  var panels = { pc: document.getElementById("panel-pc"), phone: document.getElementById("panel-phone") };
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var id = tab.getAttribute("data-tab");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      Object.keys(panels).forEach(function (key) {
+        panels[key].classList.toggle("hidden", key !== id);
+      });
+    });
+  });
+  if (/(^|[?&])sums=open(&|$)/.test(location.search)) {
+    document.getElementById("checksums").open = true;
+  }
+})();
+</script>
+</body>
+</html>

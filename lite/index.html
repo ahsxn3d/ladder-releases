@@ -2,95 +2,384 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Download Ladder Lite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Download Ladder Lite v1.0.2</title>
 <link rel="icon" href="../icon.png" />
 <style>
-  :root { --bg:#051236; --cream:#fffde2; --c60:rgba(255,253,226,.62); --c14:rgba(255,253,226,.14); --glass:rgba(255,255,255,.07); --border:rgba(255,255,255,.14); --accent:#4f7cff; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--cream); line-height: 1.5; min-height: 100vh;
-    background: radial-gradient(900px 600px at 10% -10%, rgba(23,64,169,.55), transparent 60%), radial-gradient(700px 500px at 110% 20%, rgba(79,124,255,.22), transparent 60%), var(--bg); }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
-  .card { background: var(--glass); border: 1px solid var(--border); border-radius: 24px; padding: 26px; backdrop-filter: blur(24px) saturate(140%); -webkit-backdrop-filter: blur(24px) saturate(140%); box-shadow: 0 20px 60px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.1); margin-bottom: 18px; }
-  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .brand img { width: 52px; height: 52px; border-radius: 14px; }
-  .kicker { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--c60); font-weight: 700; }
-  h1 { font-size: 40px; letter-spacing: -.04em; line-height: 1.05; font-weight: 800; }
-  h2 { font-size: 22px; letter-spacing: -.02em; margin-bottom: 12px; }
-  p { color: var(--c60); }
-  .dl { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 18px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 28px; border-radius: 999px; background: var(--cream); color: #1a1712; font-weight: 800; font-size: 18px; text-decoration: none; }
-  .btn:hover { background: #f3efd6; }
-  .meta { font-size: 13px; color: var(--c60); }
-  code, .hash { font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
-  .hash { display: block; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--border); color: var(--cream); }
-  ol { padding-left: 0; list-style: none; counter-reset: s; }
-  ol li { counter-increment: s; position: relative; padding: 14px 0 14px 54px; border-bottom: 1px solid var(--c14); }
-  ol li:last-child { border-bottom: 0; }
-  ol li::before { content: counter(s); position: absolute; left: 0; top: 12px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(79,124,255,.2); border: 1px solid rgba(79,124,255,.45); font-weight: 800; }
-  ol li b { color: var(--cream); }
-  .warn { border-color: rgba(224,161,74,.45); background: rgba(224,161,74,.08); }
-  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--cream); background: rgba(255,255,255,.06); }
-  footer { text-align: center; font-size: 12px; color: var(--c60); margin-top: 26px; }
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .two .card { margin-bottom: 0; display: flex; flex-direction: column; }
-  .two .card .dl { margin-top: auto; padding-top: 14px; }
-  .two .btn { font-size: 16px; padding: 0 22px; }
-  .tag { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c60); margin-bottom: 6px; }
-  a.inline { color: var(--cream); font-weight: 700; }
-  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { h1 { font-size: 30px; } .btn { width: 100%; justify-content: center; } }
+@font-face {
+  font-family: "Geist";
+  src: url("fonts/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/GeistMono-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Geist", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+  --fs-2xs: 10.5px; --fs-xs: 11.5px; --fs-sm: 13px; --fs-md: 14.5px; --fs-lg: 17px; --fs-xl: 22px;
+  --fw-regular: 450; --fw-medium: 550; --fw-bold: 650;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-pill: 999px;
+  --bg: #090b10;
+  --surface: #11141b;
+  --surface-2: #171b24;
+  --surface-3: #1f2430;
+  --border: rgba(255,255,255,.07);
+  --border-strong: rgba(255,255,255,.14);
+  --text: #eef1f6;
+  --text-2: #b0b8c8;
+  --muted: #8791a6;
+  --accent: #6c8fff; --accent-ink: #0a1020; --accent-soft: rgba(108,143,255,.14);
+  --warn: #f0b90b; --warn-soft: rgba(240,185,11,.14);
+  --control-h: 44px;
+  --ease: .16s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+  background:
+    radial-gradient(900px 420px at 50% -20%, rgba(108,143,255,.10), transparent 58%),
+    var(--bg);
+  color: var(--text);
+  font: var(--fw-regular) var(--fs-sm)/1.4 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hidden { display: none !important; }
+
+.page {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding: 20px 32px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* header */
+.topbar { display: flex; align-items: center; gap: 12px; min-height: 32px; flex: none; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: var(--fw-bold); font-size: var(--fs-md); letter-spacing: -.01em; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 9px;
+  background: linear-gradient(145deg, #7b9bff, #4b6ee6);
+  display: grid; place-items: center; color: #0a1020; flex: none;
+}
+.brand-mark svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.brand small { color: var(--muted); font-weight: var(--fw-medium); font-size: var(--fs-xs); margin-left: 2px; }
+.pill {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+  border-radius: var(--r-pill); border: 1px solid var(--border-strong);
+  background: var(--surface-2); color: var(--text-2);
+  font-size: var(--fs-2xs); font-weight: var(--fw-bold);
+}
+.pill--accent { background: var(--accent-soft); border-color: rgba(108,143,255,.35); color: #c5d4ff; }
+.grow { flex: 1; }
+.top-links { display: flex; align-items: center; gap: 8px; }
+.link {
+  color: var(--text-2); text-decoration: none; font-size: var(--fs-xs); font-weight: var(--fw-medium);
+  padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid transparent;
+}
+.link:hover { color: var(--text); background: var(--surface-2); }
+
+/* hero */
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex: none; }
+.hero h1 { font-size: 28px; font-weight: var(--fw-bold); letter-spacing: -.03em; line-height: 1.15; }
+.lede { color: var(--text-2); margin-top: 4px; max-width: 46ch; }
+.notice {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 8px 12px; border-radius: var(--r-md);
+  background: var(--warn-soft); border: 1px solid rgba(240,185,11,.28);
+  color: var(--text-2); font-size: var(--fs-xs); max-width: 420px;
+}
+.notice strong { color: var(--text); font-weight: var(--fw-bold); }
+
+/* downloads */
+.downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: none; }
+.dl-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0;
+}
+.dl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.tag { font-size: var(--fs-2xs); font-weight: var(--fw-bold); color: var(--muted); }
+.size { font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.file {
+  font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text);
+  letter-spacing: 0; overflow-wrap: break-word;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: var(--control-h); padding: 0 16px; width: 100%;
+  border-radius: var(--r-md); border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: var(--fw-bold); font-size: var(--fs-sm); text-decoration: none;
+  user-select: none; transform: none; box-shadow: none;
+  transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+}
+.btn:hover { background: #86a2ff; border-color: #86a2ff; }
+.btn--ghost {
+  background: var(--surface-2); color: var(--text); border-color: var(--border-strong);
+}
+.btn--ghost:hover { background: var(--surface-3); border-color: var(--border-strong); }
+
+/* install */
+.install {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 12px; flex: none; min-height: 0;
+}
+.install-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.install-title { font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.seg {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 3px; gap: 3px; width: 180px;
+}
+.seg button {
+  border: 0; background: transparent; color: var(--muted); height: 32px;
+  border-radius: 9px; font-weight: var(--fw-bold); font-size: var(--fs-xs);
+  cursor: pointer; transform: none;
+  transition: background-color var(--ease), color var(--ease);
+}
+.seg button:hover { color: var(--text); background: transparent; }
+.seg button[aria-selected="true"] {
+  background: var(--surface-3); color: var(--text); box-shadow: 0 0 0 1px var(--border-strong) inset;
+}
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.step {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 10px 12px 12px; min-width: 0;
+}
+.step-n {
+  width: 20px; height: 20px; border-radius: 7px; display: grid; place-items: center;
+  background: var(--accent-soft); color: #c5d4ff;
+  font-size: var(--fs-2xs); font-weight: var(--fw-bold); margin-bottom: 6px;
+}
+.step b { display: block; font-size: var(--fs-sm); font-weight: var(--fw-bold); margin-bottom: 4px; }
+.step p { color: var(--text-2); font-size: var(--fs-xs); line-height: 1.35; }
+.step code, .sums code, .hash, .file {
+  font-family: var(--font-mono); font-size: inherit; color: var(--text); letter-spacing: 0;
+}
+.step code { white-space: nowrap; }
+
+/* checksums */
+.sums {
+  border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface);
+  flex: none; margin-top: auto;
+}
+.sums > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  height: 36px; padding: 0 12px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--text-2);
+  user-select: none;
+}
+.sums > summary::-webkit-details-marker { display: none; }
+.sums > summary:hover { color: var(--text); }
+.chev {
+  width: 16px; height: 16px; display: grid; place-items: center; color: var(--muted);
+}
+.chev svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--ease); }
+.sums[open] > summary { color: var(--text); }
+.sums[open] .chev svg { transform: rotate(90deg); }
+.sums-body {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px;
+  padding: 0 12px 12px; border-top: 1px solid var(--border);
+}
+.sums-item { min-width: 0; padding-top: 10px; }
+.sums-item .tag { margin-bottom: 4px; }
+.hash {
+  display: block; font-size: 11px; line-height: 1.4; overflow-wrap: break-word; word-break: break-all;
+  color: var(--text-2); background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); padding: 6px 8px;
+}
+.check { margin-top: 6px; color: var(--muted); font-size: var(--fs-2xs); }
+.check a { color: var(--text-2); font-weight: var(--fw-bold); text-decoration: none; }
+.check a:hover { color: var(--text); }
+
+/* footer */
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  color: var(--muted); font-size: var(--fs-2xs); flex: none; padding-top: 2px;
+}
+.foot a { color: var(--text-2); text-decoration: none; font-weight: var(--fw-medium); }
+.foot a:hover { color: var(--text); }
+
+@media (max-width: 800px) {
+  :root { --control-h: 40px; }
+  .page { padding: 10px 14px 6px; gap: 8px; }
+  .topbar { min-height: 28px; }
+  .hero { flex-direction: column; align-items: stretch; gap: 6px; }
+  .hero h1 { font-size: 20px; }
+  .lede { max-width: none; font-size: var(--fs-xs); }
+  .notice { max-width: none; padding: 6px 10px; line-height: 1.35; }
+  .downloads { grid-template-columns: 1fr; gap: 6px; }
+  .dl-card {
+    flex-direction: row; align-items: center; gap: 10px;
+    padding: 7px 7px 7px 11px;
+  }
+  .dl-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+  .dl-top { gap: 6px; }
+  .dl-card .btn { width: auto; min-width: 112px; height: 38px; padding: 0 10px; flex: none; font-size: var(--fs-xs); }
+  .install { padding: 8px 8px 8px; gap: 8px; }
+  .install-head { gap: 8px; }
+  .seg { width: 140px; }
+  .seg button { height: 28px; }
+  .steps { grid-template-columns: 1fr; gap: 4px; }
+  .step { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: start; padding: 6px 8px; }
+  .step-n { width: 18px; height: 18px; margin-bottom: 0; grid-row: 1 / span 2; border-radius: 6px; }
+  .step b { grid-column: 2; margin-bottom: 0; font-size: var(--fs-xs); }
+  .step p { grid-column: 2; font-size: var(--fs-2xs); line-height: 1.3; }
+  .step code { white-space: normal; overflow-wrap: anywhere; }
+  .notice { padding: 5px 9px; }
+  .sums > summary { height: 30px; padding: 0 10px; }
+  .sums-body { grid-template-columns: 1fr; gap: 0; padding: 0 10px 4px; }
+  .sums-item { padding-top: 4px; }
+  .sums-item .tag { margin-bottom: 2px; }
+  .hash { font-size: 10px; padding: 3px 6px; line-height: 1.3; }
+  .check { margin-top: 2px; }
+  .foot { justify-content: center; text-align: center; gap: 0; flex-direction: column; line-height: 1.3; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card">
-    <div class="brand"><img src="../icon.png" alt="" /><div><div class="kicker">Ladder Lite · v1.0.2</div><h1>Ladder Lite for PC and phone</h1></div></div>
-    <p>A fixed 10-level XAUUSD ladder on both sides, with Place, Delete Pending, Close All and Flatten. One page on the PC and the phone. <span class="pill">License required</span> <span class="pill">Licensed demo accounts only</span></p>
-    <p style="margin-top:12px"><a class="inline" href="../">← Full Ladder download page</a></p>
-  </div>
+<!--
+  RELEASE VALUES: apply.py fills every double-brace token from an upstream lite/index.html.
+  Keep these ids stable: release-meta, lite-version, pc-zip-btn, pc-zip-name, pc-zip-sha,
+  pc-zip-meta, apk-btn, apk-name, apk-sha, apk-meta, sha-sums, release-link, pc-hash-cmd.
+-->
+<script type="application/json" id="release-meta">
+{
+  "version": "1.0.2",
+  "version_label": "v1.0.2",
+  "release_tag": "lite-v1.0.2",
+  "release_url": "https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.2",
+  "pc_zip_url": "https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-PC-1.0.2.zip",
+  "pc_zip_name": "LadderLite-PC-1.0.2.zip",
+  "pc_zip_sha": "11d3fcc0ef950500fd4d28086227f496ea6232685e01202841462a9c3c4d8020",
+  "pc_zip_meta": "Version 1.0.2 · 26.5 MB",
+  "pc_zip_size": "26.5 MB",
+  "apk_url": "https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-1.0.2.apk",
+  "apk_name": "LadderLite-1.0.2.apk",
+  "apk_sha": "7baf8a401a6949af3936abbda12ceef00d027d6ea026cb875e22b45ded63cc7e",
+  "apk_meta": "Version 1.0.2-lite · 275 KB",
+  "apk_size": "275 KB",
+  "sha256sums_url": "https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/SHA256SUMS.txt"
+}
+</script>
 
-  <div class="card warn">
-    <h2>This build needs a license</h2>
-    <p>Ladder Lite will not place or close trades until a license issued for <b>this PC</b> is pasted into the app. It then only runs on the <b>licensed demo</b> MT5 account numbers in that license. The license is for <b>1 PC</b>. Only one phone can be paired at a time; a new QR unpairs the previous phone immediately. It will refuse a live (real-money) account. This is not financial advice.</p>
-  </div>
-
-  <div class="two" style="margin-bottom:18px">
-    <div class="card">
-      <div class="tag">1 · Windows PC</div>
-      <h2>LadderLite-PC-1.0.2.zip</h2>
-      <p>Portable PC pack: the helper, the Trade page, and LadderLiteEA. Extract it, then compile the EA. About 27 MB.</p>
-      <p class="meta" style="margin-top:12px">SHA-256</p>
-      <span class="hash">11d3fcc0ef950500fd4d28086227f496ea6232685e01202841462a9c3c4d8020</span>
-      <p class="meta" style="margin-top:6px">Check: <code>Get-FileHash .\LadderLite-PC-1.0.2.zip</code> in PowerShell.</p>
-      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-PC-1.0.2.zip">⬇ PC zip</a><div class="meta">Version 1.0.2 · 26.5 MB</div></div>
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M8 12h8M10.5 17h3"/></svg></span>
+      <span>Ladder <small>Lite</small></span>
     </div>
-    <div class="card">
-      <div class="tag">2 · Android phone</div>
-      <h2>LadderLite-1.0.2.apk</h2>
-      <p>The Ladder Lite phone app (package <code>com.ladder.lite</code>). Pairs with the PC over Wi-Fi or Tailscale. Android 8 or newer.</p>
-      <p class="meta" style="margin-top:12px">SHA-256</p>
-      <span class="hash">7baf8a401a6949af3936abbda12ceef00d027d6ea026cb875e22b45ded63cc7e</span>
-      <p class="meta" style="margin-top:6px">Check the file against <a class="inline" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
-      <div class="dl"><a class="btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-1.0.2.apk">⬇ Android app</a><div class="meta">Version 1.0.2-lite · 275 KB</div></div>
+    <span class="pill pill--accent" id="lite-version">v1.0.2</span>
+    <span class="grow"></span>
+    <nav class="top-links">
+      <a class="link" href="../">Full Ladder</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Download Ladder Lite</h1>
+      <p class="lede">A fixed 10-level XAUUSD ladder for PC and phone.</p>
     </div>
+    <p class="notice"><strong>License required.</strong> Licensed demo accounts only. Refuses a live account. Not financial advice.</p>
   </div>
 
-  <div class="card">
-    <h2>Install in 8 steps</h2>
-    <ol>
-      <li><b>Extract</b> the PC zip (for example to <code>D:\LadderLite</code>).</li>
-      <li>Open <code>bridge\ea\LadderLiteEA.mq5</code> in MetaEditor and press <b>F7</b> to compile. The <code>.ex5</code> file must end up in that same folder.</li>
-      <li>Double-click <b>Start-LadderLite.bat</b>. The Ladder Lite page opens in your browser.</li>
-      <li>Send the <b>PC ID</b> shown in the License box to the person who issues your license, then paste the <code>license.json</code> they send you into that box and save it. Without a valid license, trade buttons stay locked.</li>
-      <li>Press <b>Auto setup</b>. If MetaTrader 5 is already open, close it first, or drag LadderLiteEA onto the XAUUSDm chart yourself.</li>
-      <li>Run <b>Allow-Phone-Firewall.bat</b> once as administrator (it only allows your home Wi-Fi and Tailscale, on port 8766).</li>
-      <li>Install the <b>Android APK</b> on the phone (allow install from this source), open Ladder Lite, and scan the QR on the PC page. Only one phone at a time: a new QR unpairs the previous phone, which will see “This phone was unpaired.”</li>
-      <li><b>Optional, for mobile data:</b> install free <b>Tailscale</b> on the PC and the phone with the same account, then scan the “Mobile data (Tailscale)” QR. If the PC is off, use the Exness or MT5 app on the phone to manage the same account.</li>
-    </ol>
-  </div>
+  <section class="downloads" aria-label="Downloads">
+    <article class="dl-card">
+      <div class="dl-copy">
+        <div class="dl-top"><span class="tag">Windows PC</span><span class="size" id="pc-zip-size">26.5 MB</span></div>
+        <div class="file" id="pc-zip-name">LadderLite-PC-1.0.2.zip</div>
+      </div>
+      <a class="btn" id="pc-zip-btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-PC-1.0.2.zip">Download PC zip</a>
+    </article>
+    <article class="dl-card">
+      <div class="dl-copy">
+        <div class="dl-top"><span class="tag">Android phone</span><span class="size" id="apk-size">275 KB</span></div>
+        <div class="file" id="apk-name">LadderLite-1.0.2.apk</div>
+      </div>
+      <a class="btn" id="apk-btn" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/LadderLite-1.0.2.apk">Download APK</a>
+    </article>
+  </section>
 
-  <footer>Ladder Lite v1.0.2 · licensed demo accounts only · not financial advice<br/><a class="inline" href="../">Full Ladder</a> · <a class="inline" href="https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.2">GitHub release</a></footer>
+  <section class="install" aria-label="Install steps">
+    <div class="install-head">
+      <h2 class="install-title">Install</h2>
+      <div class="seg" role="tablist" aria-label="Install for">
+        <button type="button" role="tab" id="tab-pc" aria-selected="true" aria-controls="panel-pc" data-tab="pc">PC</button>
+        <button type="button" role="tab" id="tab-phone" aria-selected="false" aria-controls="panel-phone" data-tab="phone">Phone</button>
+      </div>
+    </div>
+
+    <div id="panel-pc" role="tabpanel" aria-labelledby="tab-pc" class="steps">
+      <div class="step"><span class="step-n">1</span><b>Extract and compile</b><p>Extract the zip, open <code>LadderLiteEA.mq5</code> in MetaEditor, press F7, and keep the <code>.ex5</code> in that folder.</p></div>
+      <div class="step"><span class="step-n">2</span><b>Start the app</b><p>Double-click <code>Start-LadderLite.bat</code> to open the page in your browser.</p></div>
+      <div class="step"><span class="step-n">3</span><b>Paste your license</b><p>Send the PC ID, paste <code>license.json</code> into the License box, and save.</p></div>
+      <div class="step"><span class="step-n">4</span><b>Auto setup</b><p>Press Auto setup (close MT5 first, or drag the EA onto XAUUSDm). Run <code>Allow-Phone-Firewall.bat</code> once as admin.</p></div>
+    </div>
+
+    <div id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" class="steps hidden">
+      <div class="step"><span class="step-n">1</span><b>Install the APK</b><p>Install the app and allow this source when the phone asks. Android 8 or newer.</p></div>
+      <div class="step"><span class="step-n">2</span><b>Open Ladder Lite</b><p>Open the app on the phone. It pairs with the PC over Wi-Fi or Tailscale.</p></div>
+      <div class="step"><span class="step-n">3</span><b>Scan the QR</b><p>Point the phone at the QR on the PC page to pair.</p></div>
+      <div class="step"><span class="step-n">4</span><b>Mobile data (optional)</b><p>Install Tailscale on both devices with the same account, then scan the mobile-data QR. If the PC is off, use the Exness or MT5 app.</p></div>
+    </div>
+  </section>
+
+  <details class="sums" id="checksums">
+    <summary><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4 2l4 4-4 4"/></svg></span> SHA-256 checksums</summary>
+    <div class="sums-body">
+      <div class="sums-item">
+        <div class="tag">PC zip</div>
+        <span class="hash" id="pc-zip-sha">11d3fcc0ef950500fd4d28086227f496ea6232685e01202841462a9c3c4d8020</span>
+        <p class="check">PowerShell: <code id="pc-hash-cmd">Get-FileHash .\LadderLite-PC-1.0.2.zip</code></p>
+      </div>
+      <div class="sums-item">
+        <div class="tag">Android APK</div>
+        <span class="hash" id="apk-sha">7baf8a401a6949af3936abbda12ceef00d027d6ea026cb875e22b45ded63cc7e</span>
+        <p class="check">Compare with <a id="sha-sums" href="https://github.com/ahsxn3d/ladder-releases/releases/download/lite-v1.0.2/SHA256SUMS.txt">SHA256SUMS.txt</a></p>
+      </div>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <span>Licensed demo accounts only · not financial advice</span>
+    <a id="release-link" href="https://github.com/ahsxn3d/ladder-releases/releases/tag/lite-v1.0.2">GitHub release v1.0.2</a>
+  </footer>
 </div>
+
+<script>
+(function () {
+  var tabs = document.querySelectorAll('[role="tab"]');
+  var panels = { pc: document.getElementById("panel-pc"), phone: document.getElementById("panel-phone") };
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var id = tab.getAttribute("data-tab");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      Object.keys(panels).forEach(function (key) {
+        panels[key].classList.toggle("hidden", key !== id);
+      });
+    });
+  });
+  if (/(^|[?&])sums=open(&|$)/.test(location.search)) {
+    document.getElementById("checksums").open = true;
+  }
+})();
+</script>
 </body>
 </html>
