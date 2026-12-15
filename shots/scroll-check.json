@@ -1,0 +1,58 @@
+{
+  "desktop-1280x800-closed": {
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "scrollHeight": 800,
+    "scrollWidth": 1280,
+    "documentElementScrollHeight": 800,
+    "bodyScrollHeight": 800,
+    "clientHeight": 800,
+    "fits": true,
+    "overflowY": 0,
+    "overflowX": 0,
+    "innerScrollbars": [],
+    "shot": "/workspace/ladder-releases-ui/shots/desktop-1280x800-closed.png"
+  },
+  "desktop-1280x800-open": {
+    "innerWidth": 1280,
+    "innerHeight": 800,
+    "scrollHeight": 800,
+    "scrollWidth": 1280,
+    "documentElementScrollHeight": 800,
+    "bodyScrollHeight": 800,
+    "clientHeight": 800,
+    "fits": true,
+    "overflowY": 0,
+    "overflowX": 0,
+    "innerScrollbars": [],
+    "shot": "/workspace/ladder-releases-ui/shots/desktop-1280x800-open.png"
+  },
+  "phone-390x844-closed": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollHeight": 844,
+    "scrollWidth": 390,
+    "documentElementScrollHeight": 844,
+    "bodyScrollHeight": 844,
+    "clientHeight": 844,
+    "fits": true,
+    "overflowY": 0,
+    "overflowX": 0,
+    "innerScrollbars": [],
+    "shot": "/workspace/ladder-releases-ui/shots/phone-390x844-closed.png"
+  },
+  "phone-390x844-open": {
+    "innerWidth": 390,
+    "innerHeight": 844,
+    "scrollHeight": 844,
+    "scrollWidth": 390,
+    "documentElementScrollHeight": 844,
+    "bodyScrollHeight": 844,
+    "clientHeight": 844,
+    "fits": true,
+    "overflowY": 0,
+    "overflowX": 0,
+    "innerScrollbars": [],
+    "shot": "/workspace/ladder-releases-ui/shots/phone-390x844-open.png"
+  }
+}
